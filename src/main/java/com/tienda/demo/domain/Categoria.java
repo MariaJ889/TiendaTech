@@ -9,6 +9,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.*;
 
 
@@ -37,4 +39,7 @@ public class Categoria implements Serializable {
 
     @Column(nullable = false)
     private boolean activo = true;
+    
+    @OneToMany(mappedBy = "categoria")
+    private List<Producto> productos = new ArrayList<>();
 }

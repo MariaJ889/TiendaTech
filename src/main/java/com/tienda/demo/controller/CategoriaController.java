@@ -39,7 +39,6 @@ public class CategoriaController {
         model.addAttribute("categorias", categorias);
         model.addAttribute("totalCategorias", categorias.size());
         return "Categoria/listado";
-        
     }
 
     // Metodo para guardar

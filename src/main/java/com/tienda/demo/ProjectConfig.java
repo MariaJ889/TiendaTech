@@ -30,7 +30,6 @@ public class ProjectConfig implements WebMvcConfigurer{
         registry.addViewController("/ejemplo2").setViewName("ejemplo2");
         registry.addViewController("/multimedia").setViewName("multimedia");
         registry.addViewController("/iframes").setViewName("iframes");
-        registry.addViewController("/login").setViewName("login");
         registry.addViewController("/registro/nuevo").setViewName("/registro/nuevo");
     }
 
@@ -74,3 +73,5 @@ public class ProjectConfig implements WebMvcConfigurer{
         return messageSource;
     }  
 }
+
+

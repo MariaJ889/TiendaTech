@@ -17,6 +17,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -34,46 +35,37 @@ import org.hibernate.annotations.UpdateTimestamp;
 @Table(name = "producto")
 public class Producto implements Serializable {
 
-    @Id
+     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_producto")
     private Integer idProducto;
-    
-    @Column(unique = true, nullable = false, length = 50)
-    @NotBlank
-    @Size(max = 50)
+    //private Integer idCategoria;
+
+    @Column(nullable = false, length = 50)
+    @NotBlank(message = "La descripción no puede estar vacía.")
+    @Size(max = 50, message = "La descripción no puede tener más de 50 caracteres.")
     private String descripcion;
 
-    @Column(nullable = false, columnDefinition = "TEXT")
-    @NotBlank
+    @Column(columnDefinition = "TEXT")
     private String detalle;
 
-    @Column(nullable = false, precision = 12, scale = 2)
-    @DecimalMin(value = "0.00")
+    @Column(precision = 12, scale = 2)
+    @NotNull(message = "El precio no puede estar vacío.")
+    @DecimalMin(value = "0.01", inclusive = true, message = "El precio debe ser mayor a 0.")
     private BigDecimal precio;
 
-    @Column(nullable = false)
-    @Min(0)
+    @NotNull(message = "El campo de existencias no puede estar vacío.")
+    @Min(value = 0, message = "Las existencias deben ser un número mayor o igual a 0.")
     private Integer existencias;
+
+    @Column(name = "ruta_imagen", length = 1024)
+    private String rutaImagen;
 
     @Column(nullable = false)
     private boolean activo = true;
 
-    @CreationTimestamp
-    @Column(name = "fecha_creacion", nullable = false, updatable = false)
-    private LocalDateTime fechaCreacion;
-
-    @UpdateTimestamp
-    @Column(name = "fecha_modificacion", nullable = false)
-    private LocalDateTime fechaModificacion;
-    
-    @Column(length = 1024)
-    @Size(max = 1024)
-    private String rutaImagen;
-    
     @ManyToOne
     @JoinColumn(name = "id_categoria")
     private Categoria categoria;
-    
 
 }

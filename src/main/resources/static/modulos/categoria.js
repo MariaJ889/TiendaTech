@@ -56,3 +56,18 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 });
+
+document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('confirmModal');
+    if (!modal) {
+        return;
+    }
+    modal.addEventListener('show.bs.modal', function (event) {
+        const button = event.relatedTarget;
+        if (!button) {
+            return;
+        }
+        document.getElementById('modalId').value = button.getAttribute('data-bs-id') || '';
+        document.getElementById('modalDescripcion').textContent = button.getAttribute('data-bs-descripcion') || '';
+    });
+});

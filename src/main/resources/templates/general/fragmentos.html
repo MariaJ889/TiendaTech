@@ -18,7 +18,7 @@
 <!-- Fragmento #2  define el encabezado de las páginas, en concreto el menú y enlaces rápidos -->
 <header th:fragment="header" class="header">
     <nav class="navbar navbar-expand-sm p-0">
-        <div class="container">                    
+        <div class="container">
             <a th:href="@{/}" class="navbar-brand">[[#{aplicacion.titulo}]]</a>
             <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                 <span class="navbar-toggler-icon"></span>
@@ -27,18 +27,18 @@
                 <ul class="navbar-nav" sec:authorize="hasRole('ROLE_VENDEDOR') or hasRole('ROLE_ADMIN')">
                     <li class="nav-item px-2"><a class="nav-link" th:href="@{/categoria/listado}">[[#{plantilla.categorias}]]</a></li>
                     <li class="nav-item px-2"><a class="nav-link" th:href="@{/producto/listado}">[[#{plantilla.productos}]]</a></li>
-                    <li class="nav-item px-2"><a class="nav-link" th:href="@{/consultas/listado}">[[#{plantilla.consultas}]]</a></li>                                
+                    <li class="nav-item px-2"><a class="nav-link" th:href="@{/consultas/listado}">[[#{plantilla.consultas}]]</a></li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">
                             [[#{plantilla.admin}]]</a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" th:href="@{/usuario/listado}">[[#{plantilla.usuarios}]]</a></li>                                    
+                            <li><a class="dropdown-item" th:href="@{/usuario/listado}">[[#{plantilla.usuarios}]]</a></li>
                             <li class="submenu submenu-md dropend" sec:authorize="hasRole('ROLE_ADMIN')">
                                 <a class="dropdown-item dropdown-toggle" role="button" data-bs-toggle="dropdown" aria-expanded="false"
                                    onclick="event.stopPropagation();">
                                     [[#{plantilla.seguridad}]]
                                 </a>
-                                <ul class="dropdown-menu">                                            
+                                <ul class="dropdown-menu">
                                     <li><a class="dropdown-item" th:href="@{/role/listado}">[[#{plantilla.troles}]]</a></li>
                                     <li><a class="dropdown-item" th:href="@{/usuario_rol/mantenimiento}">[[#{plantilla.permisos}]]</a></li>
                                     <li><a class="dropdown-item" th:href="@{/ruta/listado}">[[#{plantilla.rutas}]]</a></li>
@@ -61,7 +61,7 @@
                     </li>
                 </ul>
                 <div id="resultBlock">
-                </div>         
+                </div>
                 <ul class="navbar-nav" sec:authorize="!isAuthenticated()">
                     <li class="nav-item">
                         <a class="nav-link" th:href="@{/login}">
@@ -108,11 +108,11 @@
 
 <!-- Fragmentos #4 define una ventana tipo Toast para mostrar mensajes al usuario -->
 <section th:fragment="mostrarToast">
-    <div aria-live="polite" aria-atomic="true" 
-         class="position-fixed top-50 start-50 translate-middle" style="z-index: 1080;">                
+    <div aria-live="polite" aria-atomic="true"
+         class="position-fixed top-50 start-50 translate-middle" style="z-index: 1080;">
         <div th:if="${error}" class="toast show"
              role="alert"
-             aria-live="assertive"                     
+             aria-live="assertive"
              aria-atomic="true"
              data-bs-autohide="true">
             <div class="toast-header text-white bg-danger">
@@ -121,7 +121,7 @@
             <div class="toast-body">
                 <p>[[${error}]]</p>
                 <div class="mt-2 pt-2 border-top text-center">
-                    <button type="button" class="btn btn-secondary btn-sm" 
+                    <button type="button" class="btn btn-secondary btn-sm"
                             data-bs-dismiss="toast">[[#{accion.cerrar}]]</button>
                 </div>
             </div>
@@ -137,12 +137,10 @@
             <div class="toast-body">
                 <p>[[${todoOk}]]</p>
                 <div class="mt-2 pt-2 border-top text-center">
-                    <button type="button" class="btn btn-secondary btn-sm" 
+                    <button type="button" class="btn btn-secondary btn-sm"
                             data-bs-dismiss="toast">[[#{accion.cerrar}]]</button>
                 </div>
             </div>
         </div>
     </div>
 </section>
-
- 

@@ -38,7 +38,7 @@ public class CategoriaController {
         //Agregar la informacion a modelo para que se muestre en el HTML
         model.addAttribute("categorias", categorias);
         model.addAttribute("totalCategorias", categorias.size());
-        return "Categoria/listado";
+        return "categoria/listado";
     }
 
     // Metodo para guardar

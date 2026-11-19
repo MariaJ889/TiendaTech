@@ -10,6 +10,6 @@ public class loginController {
 
     @GetMapping("/login")
     public String login() {
-        return "login"; // busca templates/login.html
+        return "/login";
     }
 }

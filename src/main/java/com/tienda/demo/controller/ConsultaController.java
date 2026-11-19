@@ -27,7 +27,7 @@ public class ConsultaController {
     public String listado(Model model) {
         var productos = productoService.getProductos(false);
         model.addAttribute("productos", productos);
-        return "Consultas/listado";
+        return "consultas/listado";
     }
 
     @PostMapping("/consultaDerivada")
@@ -37,7 +37,7 @@ public class ConsultaController {
         model.addAttribute("productos", lista);
         model.addAttribute("precioInf", precioInf);
         model.addAttribute("precioSup", precioSup);
-        return "Consultas/listado";
+        return "consultas/listado";
     }
 
     @PostMapping("/consultaJPQL")
@@ -48,7 +48,7 @@ public class ConsultaController {
         model.addAttribute("productos", productos);
         model.addAttribute("precioInf", precioInf);
         model.addAttribute("precioSup", precioSup);
-        return "Consultas/listado";
+        return "cconsultas/listado";
     }
 
     @PostMapping("/consultaSQL")
@@ -58,6 +58,6 @@ public class ConsultaController {
         model.addAttribute("productos", lista);
         model.addAttribute("precioInf", precioInf);
         model.addAttribute("precioSup", precioSup);
-        return "Consultas/listado";
+        return "cconsultas/listado";
     }
 }
